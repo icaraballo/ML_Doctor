@@ -1,0 +1,12 @@
+{
+  "name": "ml-doctor",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Atajos. El juego no tiene dependencias: npm install no hace falta.",
+  "scripts": {
+    "test": "node --test tests/partida.test.mjs tests/remedios.test.mjs",
+    "serve": "python3 -m http.server 8770"
+  }
+}

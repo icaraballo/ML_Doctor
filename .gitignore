@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+*.log
+.env*
+.claude/settings.local.json
+node_modules/
+
+# Apuntes: llevan capturas de cursos ajenos. Viven en el vault (privado), nunca aquí.
+apuntes-laminas/
+*.pdf
+
+# App de Android, si algún día la hay
+*.apk
+*.aab
+*.jks
+*.keystore

@@ -1,0 +1,3 @@
+let s=7; const R=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+function rover(ini,g,e,E=300){const r=[100,0,0,0,0,40],Q=r.map(()=>[0,0]);for(let k=0;k<E;k++){let p=ini,n=0;while(p>0&&p<5&&n++<60){const b=Q[p][0]===Q[p][1]?(R()<.5?0:1):(Q[p][0]>Q[p][1]?0:1),a=R()<e?(R()<.5?0:1):b,q=p+(a?1:-1),f=q===0||q===5;Q[p][a]+=.3*(g*(f?r[q]:Math.max(...Q[q]))-Q[p][a]);p=q}}return Q[ini][0]>Q[ini][1]}
+for(const ini of [3,4]){console.log('sale de casilla',ini+1);for(const g of [.3,.5,.7,.9])console.log(' gamma',g,[0,.1,.3,.5,.8].map(e=>{let k=0;for(let i=0;i<300;i++)k+=rover(ini,g,e);return 'eps '+e+': '+Math.round(k/3)+'%'}).join(' | '))}
