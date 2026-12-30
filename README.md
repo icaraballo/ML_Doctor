@@ -6,11 +6,11 @@ Un juego para aprender *machine learning*, inteligencia artificial y Power BI si
 
 ## Jugar
 
-- **Descargarlo**: en la [última versión](https://github.com/icaraballo/ML_Doctor/releases/latest), bajar el archivo `.html` y abrirlo con doble clic. No hay que instalar nada.
-- **Sin descargar nada**: [La consultora en Claude](https://claude.ai/artifact/LkxGuY6JgtQptiHEEWKTBG), con la cuenta de Iñigo.
-- **Con el código en el ordenador**: abrir `index.html`.
+### ▶ [Jugar en el navegador](https://icaraballo.github.io/ML_Doctor/)
 
-La partida se guarda en el navegador donde se juega. Cada una de las tres formas lleva la suya. Sin internet también funciona, con otro tipo de letra.
+También se puede descargar: abrir [`index.html`](index.html), pulsar el botón de descarga («Download raw file») y abrir el archivo con doble clic. No hay que instalar nada.
+
+La partida se guarda en el navegador donde se juega. La del enlace y la del archivo descargado son partidas distintas. El archivo descargado funciona también sin internet, con otro tipo de letra.
 
 ## Cómo se juega
 
