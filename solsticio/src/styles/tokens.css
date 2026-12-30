@@ -1,0 +1,169 @@
+/* ==========================================================================
+   SOLSTICIO · Archipiélago de Datos — Design Tokens (Solarpunk Cartographic)
+   Temas Día (Pergamino cálido) y Noche (Azul abisal) sin fuentes externas.
+   ========================================================================== */
+
+:root,
+[data-theme="day"] {
+  color-scheme: light;
+
+  /* Superficies y papel cartográfico */
+  --bg: #F6F1E7;
+  --bg-elevated: #FFFDF8;
+  --bg-subtle: #EDE5D5;
+  --surface: #FFFDF8;
+  --surface-2: #EDE5D5;
+  --surface-3: #E3D9C4;
+  --border: #D5CBB8;
+  --border-strong: #B8AA90;
+
+  /* Tinta y contraste */
+  --ink: #1B2A30;
+  --ink-muted: #4A5B61;
+  --ink-soft: #63757B;
+  --on-accent: #FFFDF8;
+
+  /* Acentos del archipiélago */
+  --bi: #2A7B7C;
+  --bi-soft: rgba(42, 123, 124, 0.12);
+  --ml: #C75D3A;
+  --ml-soft: rgba(199, 93, 58, 0.12);
+  --ia: #6C4F82;
+  --ia-soft: rgba(108, 79, 130, 0.13);
+  --brass: #C98A3A;
+  --brass-soft: rgba(201, 138, 58, 0.15);
+
+  /* Estados semánticos */
+  --ok: #2E7D5B;
+  --ok-soft: rgba(46, 125, 91, 0.13);
+  --bad: #B9443A;
+  --bad-soft: rgba(185, 68, 58, 0.13);
+  --warn: #A6651A;
+  --warn-soft: rgba(201, 138, 58, 0.18);
+
+  /* Carta marina y gráficos */
+  --sea-1: #DFECEB;
+  --sea-2: #CBE0DF;
+  --sea-grid: rgba(42, 123, 124, 0.16);
+  --land-fill: #F5EEDB;
+  --land-stroke: #8E7E63;
+  --route-stroke: #7A6C55;
+  --chart-grid: rgba(27, 42, 48, 0.11);
+  --chart-axis: #54666C;
+  --chart-bg: #FAF6ED;
+
+  /* Sombras */
+  --shadow-sm: 0 2px 8px rgba(27, 42, 48, 0.06);
+  --shadow-md: 0 8px 22px rgba(27, 42, 48, 0.09);
+  --shadow-lg: 0 18px 44px rgba(27, 42, 48, 0.18);
+
+  /* Tipografías del sistema */
+  --font-ui: ui-rounded, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+
+  /* Escala de radios y espaciado */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --tap-min: 40px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="night"] {
+  color-scheme: dark;
+
+  /* Superficies abisales */
+  --bg: #0F1B22;
+  --bg-elevated: #162630;
+  --bg-subtle: #1F333F;
+  --surface: #162630;
+  --surface-2: #1F333F;
+  --surface-3: #28404F;
+  --border: #2F4856;
+  --border-strong: #46687B;
+
+  /* Tinta clara y alto contraste (>= 4.5:1) */
+  --ink: #EFE9DC;
+  --ink-muted: #C2CFD3;
+  --ink-soft: #9EB3BA;
+  --on-accent: #0B161C;
+
+  /* Acentos luminosos >= 4.5:1 sobre #0F1B22, #162630 y #1F333F */
+  --bi: #52C7C8;
+  --bi-soft: rgba(82, 199, 200, 0.16);
+  --ml: #F08A68;
+  --ml-soft: rgba(240, 138, 104, 0.16);
+  --ia: #BA99D8;
+  --ia-soft: rgba(186, 153, 216, 0.17);
+  --brass: #E6B25E;
+  --brass-soft: rgba(230, 178, 94, 0.17);
+
+  /* Estados semánticos luminosos */
+  --ok: #59C793;
+  --ok-soft: rgba(89, 199, 147, 0.17);
+  --bad: #F07B70;
+  --bad-soft: rgba(240, 123, 112, 0.17);
+  --warn: #EAB159;
+  --warn-soft: rgba(234, 177, 89, 0.18);
+
+  /* Carta marina nocturna y gráficos */
+  --sea-1: #112631;
+  --sea-2: #0C1C24;
+  --sea-grid: rgba(82, 199, 200, 0.14);
+  --land-fill: #1C303B;
+  --land-stroke: #567B8C;
+  --route-stroke: #85A2AF;
+  --chart-grid: rgba(239, 233, 220, 0.12);
+  --chart-axis: #A7BBC2;
+  --chart-bg: #12212A;
+
+  /* Sombras profundas */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.56);
+}
+
+/* Animaciones sutiles Solarpunk */
+@keyframes beacon-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.25;
+  }
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes calibration-glow {
+  0% {
+    box-shadow: 0 0 0 0 var(--ok-soft);
+  }
+  50% {
+    box-shadow: 0 0 0 6px var(--ok-soft);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
