@@ -1,50 +1,55 @@
-# ML Doctor
+# La consultora
 
-Un hospital de modelos. Llega un modelo de *machine learning* que falla, pagas pruebas con monedas, firmas un diagnóstico y aplicas un tratamiento: **la red neuronal se reentrena delante de ti** y se ve si se ha curado.
+Un juego para aprender *machine learning*, inteligencia artificial y Power BI sin que parezca una clase. Tienes una consultora pequeña en una calle de negocios que van mal: la gente te para con líos pequeños, ganas **herramientas** y con ellas levantas cada negocio.
 
-Prototipo **v0.1**: un solo caso jugable. «ML Doctor» es un nombre provisional y el dibujo, también.
-
-## El caso 1: «Clava el examen y suspende en la calle»
-
-Un detector de perros y gatos acierta con las fotos que estudió y falla con las de la calle. Puede ser **varianza** (se las sabe de memoria) o ***data mismatch*** (estudió unas fotos y le examinan de otras). Con los fallos de *train* y *dev* no se distinguen: hay que pagar la prueba *train-dev*.
-
-- Tres monedas. Las pruebas cuestan 1; los tratamientos, 1 o 2.
-- Alta si el fallo en *dev* baja al 10 % o menos.
-- Curarlo por suerte da el alta, pero el juego lo dice.
-- Ningún número está escrito a mano: salen todos de entrenar y medir la red.
+**v0.2** (30-12-2026): 126 lecciones y 26 clientes, en cinco calles. El repositorio se llama `ML_Doctor` porque empezó siendo un hospital de modelos, que se conserva en [`hospital/`](hospital/).
 
 ## Jugar
 
-Sin dependencias ni compilación. Hace falta un servidor local, porque con doble clic en `index.html` el navegador no carga los módulos:
+- **Descargarlo**: en la [última versión](https://github.com/icaraballo/ML_Doctor/releases/latest), bajar el archivo `.html` y abrirlo con doble clic. No hay que instalar nada.
+- **Sin descargar nada**: [La consultora en Claude](https://claude.ai/artifact/LkxGuY6JgtQptiHEEWKTBG), con la cuenta de Iñigo.
+- **Con el código en el ordenador**: abrir `index.html`.
 
-```bash
-npm run serve
-```
+La partida se guarda en el navegador donde se juega. Cada una de las tres formas lleva la suya. Sin internet también funciona, con otro tipo de letra.
 
-Y abrir http://localhost:8770. En Windows, si `python3` no existe: `py -m http.server 8770`.
+## Cómo se juega
 
-| Añadido a la dirección | Qué hace |
+| En el juego | Qué es |
 |---|---|
-| `?paciente=varianza-523` | Trae siempre al mismo paciente (`varianza` o `desajuste`, y una semilla de `js/pacientes.js`) |
-| `?medir=1` | Al terminar enseña cuánto tardó el cálculo |
+| **Chapuza** | Una persona con un lío pequeño. Lo arreglas tocando algo y ganas una herramienta |
+| **Encargo** | Un negocio que va mal. Investigas, decides, lo pones en marcha y se ve qué le pasa. Tres intentos, de 3 a 1 estrellas |
+| **Periódico y llamada** | Al día siguiente, lo que ha pasado en la calle y un repaso rápido de lo que ya sabes |
+| **Oficina** | Crece con lo que ganas. También guarda qué se ha entendido y qué no, y puede abrirlo todo para probar |
 
-## Pruebas
+Los resultados se calculan al momento con datos inventados. Unas pocas respuestas están escritas de antemano, y el juego lo dice.
+
+## Construir y probar
+
+Hace falta Node 22 o posterior.
 
 ```bash
+npm install
+npx playwright install chromium
+npm run construir
 npm test
 ```
 
-Son 19 y tardan unos 15 segundos: entrenan a los 53 pacientes con los cuatro tratamientos y comprueban que los correctos curan y los equivocados no. Probado con Node 22.22.2.
+| Orden | Qué hace | Tarda |
+|---|---|---|
+| `npm run construir` | Junta todo en `index.html`. **Ese archivo no se edita a mano** | 1 segundo |
+| `npm run probar:lecciones` | Juega las 126 lecciones en un navegador, en tamaño móvil | 1 minuto |
+| `npm run probar:partida` | Juega la partida entera, en móvil y en ordenador | 1 minuto y medio |
+| `npm run probar:clientes` | Prueba los 26 clientes con todas las combinaciones de decisiones | 4 minutos |
+| `npm test` | Las tres pruebas anteriores | 6 minutos |
+| `npm run test:hospital` | Las 19 pruebas del juego anterior | 15 segundos |
 
 ## Qué hay en cada sitio
 
 | Carpeta | Qué es |
 |---|---|
-| `js/red.js` | La red neuronal, sin librerías |
-| `js/caso.js` | Pacientes, pruebas y tratamientos del caso 1 |
-| `js/partida.js` | Las reglas: monedas, diagnóstico, alta y derrota |
-| `js/app.js` · `js/textos.js` · `css/` | La pantalla y lo que se lee |
-| `js/pacientes.js` · `tools/` | Los 53 pacientes y cómo se eligen |
-| `tests/` | Las pruebas |
-| `maquetas/` | Las dos propuestas de pantalla; se eligió la A |
-| `simulaciones/` | Cálculos previos: `rover.js` (caso 2) y `casos.js` (primera versión del caso 1, ya sustituida) |
+| `app/` | El juego: calle, dinero, dibujos, controles, y los programas que construyen y prueban |
+| `temario-ml/` · `temario-ia/` · `temario-bi/` | Las lecciones, una por archivo: 42 de *machine learning*, 44 de redes e IA y 40 de Power BI. Cada carpeta tiene su `INDICE.md` |
+| `clientes/` | Los encargos, uno por archivo, con su `INDICE.md` y el formato de sus gráficos en `FORMATO.md` |
+| `CONTRATO.md` | Cómo se escribe una lección o un cliente |
+| `index.html` | El juego ya construido |
+| `hospital/` | El prototipo anterior (v0.1), que se sigue pudiendo jugar |

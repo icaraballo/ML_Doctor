@@ -1,12 +1,21 @@
 {
   "name": "ml-doctor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
-  "description": "Atajos. El juego no tiene dependencias: npm install no hace falta.",
+  "description": "La consultora. Para jugar basta con abrir index.html; npm install solo hace falta para construir y probar.",
   "scripts": {
-    "test": "node --test tests/partida.test.mjs tests/remedios.test.mjs",
+    "construir": "node app/construir.mjs",
+    "probar:lecciones": "node app/probar.mjs temario-ml temario-ia temario-bi",
+    "probar:clientes": "node clientes/_probar.mjs",
+    "probar:partida": "node app/partida.mjs",
+    "test": "npm run probar:lecciones && npm run probar:partida && npm run probar:clientes",
+    "test:hospital": "node --test hospital/tests/partida.test.mjs hospital/tests/remedios.test.mjs",
     "serve": "python3 -m http.server 8770"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0"
   }
 }

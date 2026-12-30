@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app/estilo.css">
+<body style="padding:16px"><h1 id="t"></h1><p id="g"></p><div id="x"></div><p id="r" style="font-weight:600;margin-top:14px"></p><div class="exp" id="e"></div><p id="d" style="background:var(--zona);border-radius:12px;padding:12px;margin-top:14px"></p>
+<script type="module">
+import {crearApi,crearPrueba} from '/app/api.js';
+window.abrir=async ruta=>{const m=await import(ruta);window.L=m.default;const l=m.default,$=i=>document.getElementById(i);
+ window.E={gana:[],falla:[],decir:[]};const ap=k=>h=>{E[k].push(h);E.ultimo=[k,h];$('d').innerHTML=(k==='gana'?'✓ ':k==='falla'?'✗ ':'')+h;$('d').style.background=k==='gana'?'var(--bienf)':k==='falla'?'var(--malf)':''};
+ $('t').innerHTML=l.titulo;$('g').innerHTML='«'+l.gancho+'»';$('x').innerHTML=l.explicacion.map(p=>`<p>${p}</p>`).join('');$('r').innerHTML=l.reto.texto;
+ window.api=crearApi({gana:ap('gana'),falla:ap('falla'),decir:ap('decir')});l.montar($('e'),api);window.P=m.prueba;return JSON.parse(JSON.stringify(l))};
+window.jugar=()=>P(crearPrueba(document.getElementById('e'),E));window.listo=1;
+</script></body></html>
